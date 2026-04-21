@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediksi Spesies Bunga</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+        h2 {
+            text-align: center;
+            color: #1a73e8;
+            margin-bottom: 25px;
+        }
+        .input-group {
+            margin-bottom: 15px;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+        input:focus {
+            border-color: #1a73e8;
+            outline: none;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #1a73e8;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background-color: #1557b0;
+        }
+        .result {
+            margin-top: 25px;
+            padding: 15px;
+            background-color: #e8f0fe;
+            border-radius: 8px;
+            text-align: center;
+            color: #1967d2;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Prediksi Machine Learning</h2>
+    
+    <form action="/predict" method="post">
+        <div class="input-group">
+            <input type="number" step="any" name="feature1" placeholder="Masukkan Fitur 1" required="required">
+        </div>
+        <div class="input-group">
+            <input type="number" step="any" name="feature2" placeholder="Masukkan Fitur 2" required="required">
+        </div>
+        <div class="input-group">
+            <input type="number" step="any" name="feature3" placeholder="Masukkan Fitur 3" required="required">
+        </div>
+        <div class="input-group">
+            <input type="number" step="any" name="feature4" placeholder="Masukkan Fitur 4" required="required">
+        </div>
+
+        <button type="submit">Prediksi Sekarang</button>
+    </form>
+
+    {% if prediction_text %}
+    <div class="result">
+        {{ prediction_text }}
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
